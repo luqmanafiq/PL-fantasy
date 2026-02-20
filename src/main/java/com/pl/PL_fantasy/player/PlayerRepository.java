@@ -1,13 +1,13 @@
 package com.pl.PL_fantasy.player;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
+import java.util.List;
 
-@Repository
-public interface PlayerRepository extends JpaRepository<Player, String> {
-    void deleteByWebName(String playerName);
+public interface PlayerRepository extends JpaRepository<Player, Integer> {
+    List<Player> findByPosition(String position);
 
-    Optional<Player> findByWebName(String web_name);
+    List<Player> findByTeam(String team);
+
+    List<Player> findByWebNameContainingIgnoreCase(String name);
 }

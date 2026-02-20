@@ -1,38 +1,38 @@
 package com.pl.PL_fantasy.player;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="fantasy")
+@Table(name = "players")
 public class Player {
+
     @Id
-    @Column(name = "web_name", unique = true)
+    private Integer fplId;
     private String webName;
     private String team;
     private String position;
     private Double cost;
-    private int total_points;
-    private int goals;
-    private int assists;
-    private Double minutes;
-    private Double ict_index;
+    private Integer totalPoints;
+    private Integer goals;
+    private Integer assists;
+    private Integer cleanSheets;
+    private Integer minutes;
+    private Double influence;
+    private Double creativity;
+    private Double threat;
+    private Double ictIndex;
+    private Double form;
+    private Double pointsPerGame;
+    private Double selectedByPercent;
 
-    public Player() {
+    public Integer getFplId() {
+        return fplId;
     }
 
-    public Player(String web_name, String team, String position, Double cost, int total_points, int goals, int assists, Double minutes, Double ict_index) {
-        this.webName = web_name;
-        this.team = team;
-        this.position = position;
-        this.cost = cost;
-        this.total_points = total_points;
-        this.goals = goals;
-        this.assists = assists;
-        this.minutes = minutes;
-        this.ict_index = ict_index;
+    public void setFplId(Integer fplId) {
+        this.fplId = fplId;
     }
 
     public String getWebName() {
@@ -43,52 +43,12 @@ public class Player {
         this.webName = webName;
     }
 
-    public Double getIct_index() {
-        return ict_index;
+    public String getTeam() {
+        return team;
     }
 
-    public void setIct_index(Double ict_index) {
-        this.ict_index = ict_index;
-    }
-
-    public Double getMinutes() {
-        return minutes;
-    }
-
-    public void setMinutes(Double minutes) {
-        this.minutes = minutes;
-    }
-
-    public int getAssists() {
-        return assists;
-    }
-
-    public void setAssists(int assists) {
-        this.assists = assists;
-    }
-
-    public int getGoals() {
-        return goals;
-    }
-
-    public void setGoals(int goals) {
-        this.goals = goals;
-    }
-
-    public int getTotal_points() {
-        return total_points;
-    }
-
-    public void setTotal_points(int total_points) {
-        this.total_points = total_points;
-    }
-
-    public Double getCost() {
-        return cost;
-    }
-
-    public void setCost(Double cost) {
-        this.cost = cost;
+    public void setTeam(String team) {
+        this.team = team;
     }
 
     public String getPosition() {
@@ -99,11 +59,107 @@ public class Player {
         this.position = position;
     }
 
-    public String getTeam() {
-        return team;
+    public Double getCost() {
+        return cost;
     }
 
-    public void setTeam(String team) {
-        this.team = team;
+    public void setCost(Double cost) {
+        this.cost = cost;
+    }
+
+    public Integer getTotalPoints() {
+        return totalPoints;
+    }
+
+    public void setTotalPoints(Integer totalPoints) {
+        this.totalPoints = totalPoints;
+    }
+
+    public Integer getGoals() {
+        return goals;
+    }
+
+    public void setGoals(Integer goals) {
+        this.goals = goals;
+    }
+
+    public Integer getAssists() {
+        return assists;
+    }
+
+    public void setAssists(Integer assists) {
+        this.assists = assists;
+    }
+
+    public Integer getCleanSheets() {
+        return cleanSheets;
+    }
+
+    public void setCleanSheets(Integer cleanSheets) {
+        this.cleanSheets = cleanSheets;
+    }
+
+    public Integer getMinutes() {
+        return minutes;
+    }
+
+    public void setMinutes(Integer minutes) {
+        this.minutes = minutes;
+    }
+
+    public Double getInfluence() {
+        return influence;
+    }
+
+    public void setInfluence(Double influence) {
+        this.influence = influence;
+    }
+
+    public Double getCreativity() {
+        return creativity;
+    }
+
+    public void setCreativity(Double creativity) {
+        this.creativity = creativity;
+    }
+
+    public Double getThreat() {
+        return threat;
+    }
+
+    public void setThreat(Double threat) {
+        this.threat = threat;
+    }
+
+    public Double getIctIndex() {
+        return ictIndex;
+    }
+
+    public void setIctIndex(Double ictIndex) {
+        this.ictIndex = ictIndex;
+    }
+
+    public Double getForm() {
+        return form;
+    }
+
+    public void setForm(Double form) {
+        this.form = form;
+    }
+
+    public Double getPointsPerGame() {
+        return pointsPerGame;
+    }
+
+    public void setPointsPerGame(Double pointsPerGame) {
+        this.pointsPerGame = pointsPerGame;
+    }
+
+    public Double getSelectedByPercent() {
+        return selectedByPercent;
+    }
+
+    public void setSelectedByPercent(Double selectedByPercent) {
+        this.selectedByPercent = selectedByPercent;
     }
 }
