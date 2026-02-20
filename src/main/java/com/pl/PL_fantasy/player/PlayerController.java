@@ -1,65 +1,37 @@
 package com.pl.PL_fantasy.player;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import com.pl.PL_fantasy.bootstrap.FplBootstrapService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "api/v1/player")
+@RequestMapping("/api/v1/players")
 public class PlayerController {
     private final PlayerService playerService;
+    private final FplBootstrapService bootstrapService;
 
-    @Autowired
-    public PlayerController(PlayerService playerService) {
+    public PlayerController(PlayerService playerService, FplBootstrapService bootstrapService) {
         this.playerService = playerService;
+        this.bootstrapService = bootstrapService;
     }
+
     @GetMapping
-    public List<Player> getPlayers(
+    public List<Player> listPlayers(
             @RequestParam(required = false) String team,
             @RequestParam(required = false) String name,
-            @RequestParam(required = false) String position){
-        if (team != null && name != null && position != null){
-            return playerService.getPlayersByTeamAndPosition(team, position);
-
-        }
-        else if (team!=null){
-            return playerService.getPlayersFromTeam(team);
-
-        }
-        else if (name != null){
-            return playerService.getPlayersByName(name);
-
-        }
-        else if (position != null){
-            return playerService.getPlayersByPosition(position);
-
-        } else {
-            return playerService.getPlayers();
-        }
+            @RequestParam(required = false) String position) {
+        return playerService.getPlayers(team, name, position);
     }
 
-    @PostMapping
-    public ResponseEntity<Player> createPlayer(@RequestBody Player player) {
-        Player createdPlayer = playerService.addPlayer(player);
-        return new ResponseEntity<>(createdPlayer, HttpStatus.CREATED);
-    }
-    @PutMapping
-    public ResponseEntity<Player> updatePlayer(@RequestBody Player player){
-        Player updatedPlayer = playerService.updatePlayer(player);
-        if  (updatedPlayer != null){
-            return new ResponseEntity<>(updatedPlayer, HttpStatus.OK);
-        }
-        else{
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-    }
-    @DeleteMapping("/playerName")
-    public ResponseEntity<String> deletePlayer(@RequestParam String playerName){
-        playerService.deletePlayer(playerName);
-        return new ResponseEntity<>("Deleted successfully", HttpStatus.OK);
+    @PostMapping("/refresh")
+    public ResponseEntity<String> refreshFromFplApi() {
+        int imported = bootstrapService.importPlayers();
+        return ResponseEntity.ok("Imported " + imported + " players from FPL API");
     }
 }
